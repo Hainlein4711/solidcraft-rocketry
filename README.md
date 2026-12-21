@@ -95,6 +95,11 @@ Model rocketry has its own rules: follow your national model rocketry safety cod
 
 `build.sh` runs the unit tests, builds the component, checks the package and runs its test cases (`rocketry/tests/`) with `solidcraft-cli plugin test --require-cases`. `node scripts/check-docs.mjs` checks this README against the plugin.
 
+## Works well with
+
+- **[FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit)** — Check overhang angles, estimate print mass, and calibrate clearance test pieces.
+- **[FDM Mounts & Hardware](https://workshop.solidcraft.io/plugin/hainlein/fdm-mounts)** — Add custom mount patterns or panel cutouts to ground-support and launch boxes.
+
 ## Feedback
 
 Found a bug, or missing a tube size or nose shape? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/rocketry) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-rocketry/issues). Every comment is read and answered.
