@@ -9,5 +9,5 @@ wasm-tools component new crate/target/wasm32-unknown-unknown/release/rocketry.wa
 "$CLI" plugin check rocketry
 "$CLI" plugin test rocketry --require-cases
 rm -f rocketry.zip
-(cd rocketry && zip -rq ../rocketry.zip plugin.json rocketry.wasm icons)
+(cd rocketry && zip -rq ../rocketry.zip plugin.json rocketry.wasm icons choices)
 echo "done: rocketry.zip"

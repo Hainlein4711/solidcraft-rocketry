@@ -1,7 +1,7 @@
 {
   "id": "rocketry",
   "name": "Model Rocketry",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Printable model rocket parts for standard body tubes: nose cones from the classic shape formulas (ogive, Von Kármán, LV-Haack …), centering rings, fin cans and tube couplers.",
   "capabilities": [
@@ -51,34 +51,42 @@
               "oneOf": [
                 {
                   "const": "ogive",
-                  "title": "Tangent ogive"
+                  "title": "Tangent ogive",
+                  "x-solidcraft-image": "choices/nose-ogive.png"
                 },
                 {
                   "const": "conical",
-                  "title": "Conical"
+                  "title": "Conical",
+                  "x-solidcraft-image": "choices/nose-conical.png"
                 },
                 {
                   "const": "elliptical",
-                  "title": "Elliptical"
+                  "title": "Elliptical",
+                  "x-solidcraft-image": "choices/nose-elliptical.png"
                 },
                 {
                   "const": "parabolic",
-                  "title": "Parabolic series"
+                  "title": "Parabolic series",
+                  "x-solidcraft-image": "choices/nose-parabolic.png"
                 },
                 {
                   "const": "power",
-                  "title": "Power series"
+                  "title": "Power series",
+                  "x-solidcraft-image": "choices/nose-power.png"
                 },
                 {
                   "const": "von-karman",
-                  "title": "Von Kármán (LD-Haack)"
+                  "title": "Von Kármán (LD-Haack)",
+                  "x-solidcraft-image": "choices/nose-von-karman.png"
                 },
                 {
                   "const": "lv-haack",
-                  "title": "LV-Haack"
+                  "title": "LV-Haack",
+                  "x-solidcraft-image": "choices/nose-lv-haack.png"
                 }
               ],
-              "x-solidcraft-section": "Aerodynamic profile"
+              "x-solidcraft-section": "Aerodynamic profile",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-rocketry#readme"
             },
             "parabolic_k": {
               "type": "number",
@@ -144,7 +152,8 @@
                   "title": "Custom tube"
                 }
               ],
-              "x-solidcraft-section": "Body tube & shoulder"
+              "x-solidcraft-section": "Body tube & shoulder",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-rocketry#readme"
             },
             "tube_od": {
               "type": "number",
@@ -265,7 +274,8 @@
                   "title": "Custom motor tube"
                 }
               ],
-              "x-solidcraft-section": "Motor & body tubes"
+              "x-solidcraft-section": "Motor & body tubes",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-rocketry#readme"
             },
             "motor_tube_od": {
               "type": "number",
@@ -318,7 +328,8 @@
                   "const": "custom",
                   "title": "Custom tube"
                 }
-              ]
+              ],
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-rocketry#readme"
             },
             "tube_od": {
               "type": "number",
@@ -473,7 +484,8 @@
                   "title": "Custom tube"
                 }
               ],
-              "x-solidcraft-section": "Body tube sleeve"
+              "x-solidcraft-section": "Body tube sleeve",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-rocketry#readme"
             },
             "tube_od": {
               "type": "number",
@@ -545,7 +557,8 @@
                   "title": "6 fins"
                 }
               ],
-              "x-solidcraft-section": "Fin geometry"
+              "x-solidcraft-section": "Fin geometry",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-rocketry#readme"
             },
             "root_chord": {
               "type": "number",
@@ -658,7 +671,8 @@
                   "title": "Custom tube"
                 }
               ],
-              "x-solidcraft-section": "Body tube"
+              "x-solidcraft-section": "Body tube",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-rocketry#readme"
             },
             "tube_od": {
               "type": "number",
