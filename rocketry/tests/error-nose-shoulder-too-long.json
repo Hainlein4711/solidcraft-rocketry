@@ -1,0 +1,11 @@
+{
+  "entry": "nose-cone",
+  "params": {
+    "tube": "bt-20",
+    "shoulder_length": 40
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "longer than allowed"
+  }
+}

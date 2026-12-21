@@ -1,0 +1,28 @@
+{
+  "entry": "fin-can",
+  "params": {
+    "tube": "bt-60",
+    "fins": "3",
+    "root_chord": 70,
+    "tip_chord": 30,
+    "span": 50,
+    "sweep": 40,
+    "sleeve_length": 80
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "support_free": true,
+        "fins": 3,
+        "tip_trailing_edge_height": 0
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 41331.15
+      }
+    },
+    "tolerance": 0.005
+  }
+}

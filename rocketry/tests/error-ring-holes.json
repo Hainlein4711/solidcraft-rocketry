@@ -1,0 +1,12 @@
+{
+  "entry": "centering-ring",
+  "params": {
+    "motor": "13",
+    "tube": "bt-80",
+    "holes": 12
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "too many lightening holes"
+  }
+}

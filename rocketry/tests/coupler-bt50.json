@@ -1,0 +1,18 @@
+{
+  "entry": "coupler",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "volume_mm3": 5555.65
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 5555.65
+      }
+    },
+    "tolerance": 0.0005
+  }
+}

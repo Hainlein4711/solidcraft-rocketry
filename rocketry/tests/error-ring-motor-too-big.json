@@ -1,0 +1,11 @@
+{
+  "entry": "centering-ring",
+  "params": {
+    "motor": "29",
+    "tube": "bt-50"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "less than 1 mm of ring"
+  }
+}

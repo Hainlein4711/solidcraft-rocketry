@@ -1,0 +1,27 @@
+{
+  "entry": "nose-cone",
+  "params": {
+    "shape": "conical",
+    "tube": "custom",
+    "tube_od": 40,
+    "tube_id": 38.5,
+    "length": 90,
+    "tip_radius": 4,
+    "hollow": false,
+    "shock_cord": false
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "volume_mm3": 60431.35
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 60431.35
+      }
+    },
+    "tolerance": 0.0005
+  }
+}

@@ -1,0 +1,751 @@
+{
+  "id": "rocketry",
+  "name": "Model Rocketry",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Printable model rocket parts for standard body tubes: nose cones from the classic shape formulas (ogive, Von Kármán, LV-Haack …), centering rings, fin cans and tube couplers.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "rocketry.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "solid.cone",
+      "solid.extrude",
+      "solid.revolve",
+      "sketch.create",
+      "sketch.line",
+      "sketch.spline.fit_point",
+      "sketch.arc.three_point",
+      "sketch.finish",
+      "view.fit"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Model Rocketry",
+        "entries": [
+          "nose-cone",
+          "centering-ring",
+          "fin-can",
+          "coupler"
+        ],
+        "icon": "icons/rocketry.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "nose-cone",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Nose Cone",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "shape": {
+              "type": "string",
+              "title": "Shape",
+              "default": "ogive",
+              "oneOf": [
+                {
+                  "const": "ogive",
+                  "title": "Tangent ogive"
+                },
+                {
+                  "const": "conical",
+                  "title": "Conical"
+                },
+                {
+                  "const": "elliptical",
+                  "title": "Elliptical"
+                },
+                {
+                  "const": "parabolic",
+                  "title": "Parabolic series"
+                },
+                {
+                  "const": "power",
+                  "title": "Power series"
+                },
+                {
+                  "const": "von-karman",
+                  "title": "Von Kármán (LD-Haack)"
+                },
+                {
+                  "const": "lv-haack",
+                  "title": "LV-Haack"
+                }
+              ],
+              "x-solidcraft-section": "Aerodynamic profile"
+            },
+            "parabolic_k": {
+              "type": "number",
+              "title": "Parabolic factor K' (0 = cone, 1 = full parabola)",
+              "default": 0.75,
+              "minimum": 0,
+              "maximum": 1,
+              "x-solidcraft-visible-when": {
+                "field": "shape",
+                "in": [
+                  "parabolic"
+                ]
+              }
+            },
+            "power_n": {
+              "type": "number",
+              "title": "Power n (1 = cone, 0.5 = parabola)",
+              "default": 0.5,
+              "minimum": 0.3,
+              "maximum": 1,
+              "x-solidcraft-visible-when": {
+                "field": "shape",
+                "in": [
+                  "power"
+                ]
+              }
+            },
+            "tube": {
+              "type": "string",
+              "title": "Body tube",
+              "default": "bt-50",
+              "oneOf": [
+                {
+                  "const": "bt-5",
+                  "title": "BT-5 (13.8 mm OD)"
+                },
+                {
+                  "const": "bt-20",
+                  "title": "BT-20 (18.7 mm OD)"
+                },
+                {
+                  "const": "bt-50",
+                  "title": "BT-50 (24.8 mm OD)"
+                },
+                {
+                  "const": "bt-55",
+                  "title": "BT-55 (33.7 mm OD)"
+                },
+                {
+                  "const": "bt-60",
+                  "title": "BT-60 (41.6 mm OD)"
+                },
+                {
+                  "const": "bt-70",
+                  "title": "BT-70 (56.3 mm OD)"
+                },
+                {
+                  "const": "bt-80",
+                  "title": "BT-80 (66.0 mm OD)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom tube"
+                }
+              ],
+              "x-solidcraft-section": "Body tube & shoulder"
+            },
+            "tube_od": {
+              "type": "number",
+              "title": "Custom tube outside diameter",
+              "default": 24.79,
+              "minimum": 5,
+              "maximum": 300,
+              "x-solidcraft-visible-when": {
+                "field": "tube",
+                "in": [
+                  "custom"
+                ]
+              },
+              "unit": "mm"
+            },
+            "tube_id": {
+              "type": "number",
+              "title": "Custom tube inside diameter",
+              "default": 24.13,
+              "minimum": 3,
+              "maximum": 299,
+              "x-solidcraft-visible-when": {
+                "field": "tube",
+                "in": [
+                  "custom"
+                ]
+              },
+              "unit": "mm"
+            },
+            "length": {
+              "type": "number",
+              "title": "Nose length",
+              "default": 75,
+              "minimum": 10,
+              "maximum": 600,
+              "unit": "mm"
+            },
+            "shoulder_length": {
+              "type": "number",
+              "title": "Shoulder length",
+              "default": 20,
+              "minimum": 5,
+              "maximum": 300,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Shoulder clearance on the diameter",
+              "default": 0.3,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm"
+            },
+            "hollow": {
+              "type": "boolean",
+              "title": "Hollow",
+              "default": true,
+              "x-solidcraft-section": "Shell & details"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 1.6,
+              "minimum": 0.8,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "shock_cord": {
+              "type": "boolean",
+              "title": "Shock-cord bar in the shoulder",
+              "default": true
+            },
+            "tip_radius": {
+              "type": "number",
+              "title": "Tip rounding radius (0 = sharp)",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 50,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Nose Cone",
+          "x-solidcraft-icon": "icons/nose-cone.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "centering-ring",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Centering Ring",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "motor": {
+              "type": "string",
+              "title": "Motor tube",
+              "default": "18",
+              "oneOf": [
+                {
+                  "const": "13",
+                  "title": "13 mm motor (13.8 mm tube)"
+                },
+                {
+                  "const": "18",
+                  "title": "18 mm motor (18.7 mm tube)"
+                },
+                {
+                  "const": "24",
+                  "title": "24 mm motor (24.8 mm tube)"
+                },
+                {
+                  "const": "29",
+                  "title": "29 mm motor (30.7 mm tube)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom motor tube"
+                }
+              ],
+              "x-solidcraft-section": "Motor & body tubes"
+            },
+            "motor_tube_od": {
+              "type": "number",
+              "title": "Custom motor tube outside diameter",
+              "default": 18.69,
+              "minimum": 5,
+              "maximum": 200,
+              "x-solidcraft-visible-when": {
+                "field": "motor",
+                "in": [
+                  "custom"
+                ]
+              },
+              "unit": "mm"
+            },
+            "tube": {
+              "type": "string",
+              "title": "Body tube",
+              "default": "bt-50",
+              "oneOf": [
+                {
+                  "const": "bt-5",
+                  "title": "BT-5 (13.8 mm OD)"
+                },
+                {
+                  "const": "bt-20",
+                  "title": "BT-20 (18.7 mm OD)"
+                },
+                {
+                  "const": "bt-50",
+                  "title": "BT-50 (24.8 mm OD)"
+                },
+                {
+                  "const": "bt-55",
+                  "title": "BT-55 (33.7 mm OD)"
+                },
+                {
+                  "const": "bt-60",
+                  "title": "BT-60 (41.6 mm OD)"
+                },
+                {
+                  "const": "bt-70",
+                  "title": "BT-70 (56.3 mm OD)"
+                },
+                {
+                  "const": "bt-80",
+                  "title": "BT-80 (66.0 mm OD)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom tube"
+                }
+              ]
+            },
+            "tube_od": {
+              "type": "number",
+              "title": "Custom tube outside diameter",
+              "default": 24.79,
+              "minimum": 5,
+              "maximum": 300,
+              "x-solidcraft-visible-when": {
+                "field": "tube",
+                "in": [
+                  "custom"
+                ]
+              },
+              "unit": "mm"
+            },
+            "tube_id": {
+              "type": "number",
+              "title": "Custom tube inside diameter",
+              "default": 24.13,
+              "minimum": 3,
+              "maximum": 299,
+              "x-solidcraft-visible-when": {
+                "field": "tube",
+                "in": [
+                  "custom"
+                ]
+              },
+              "unit": "mm"
+            },
+            "inner_clearance": {
+              "type": "number",
+              "title": "Clearance on the motor tube",
+              "default": 0.3,
+              "minimum": 0,
+              "maximum": 2,
+              "x-solidcraft-section": "Fit & thickness",
+              "unit": "mm"
+            },
+            "outer_clearance": {
+              "type": "number",
+              "title": "Clearance in the body tube",
+              "default": 0.3,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Ring thickness",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 20,
+              "unit": "mm"
+            },
+            "holes": {
+              "type": "integer",
+              "title": "Lightening holes",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 12,
+              "x-solidcraft-section": "Holes & hook notch"
+            },
+            "engine_hook": {
+              "type": "boolean",
+              "title": "Engine hook notch",
+              "default": true
+            },
+            "notch_width": {
+              "type": "number",
+              "title": "Notch width",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 10,
+              "x-solidcraft-visible-when": {
+                "field": "engine_hook",
+                "in": [
+                  true
+                ]
+              },
+              "unit": "mm"
+            },
+            "notch_depth": {
+              "type": "number",
+              "title": "Notch depth",
+              "default": 1,
+              "minimum": 0.3,
+              "maximum": 5,
+              "x-solidcraft-visible-when": {
+                "field": "engine_hook",
+                "in": [
+                  true
+                ]
+              },
+              "unit": "mm"
+            },
+            "count": {
+              "type": "integer",
+              "title": "Number of rings",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 4
+            }
+          },
+          "x-solidcraft-submit-label": "Create Centering Ring",
+          "x-solidcraft-icon": "icons/centering-ring.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "fin-can",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Fin Can",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "tube": {
+              "type": "string",
+              "title": "Body tube",
+              "default": "bt-50",
+              "oneOf": [
+                {
+                  "const": "bt-5",
+                  "title": "BT-5 (13.8 mm OD)"
+                },
+                {
+                  "const": "bt-20",
+                  "title": "BT-20 (18.7 mm OD)"
+                },
+                {
+                  "const": "bt-50",
+                  "title": "BT-50 (24.8 mm OD)"
+                },
+                {
+                  "const": "bt-55",
+                  "title": "BT-55 (33.7 mm OD)"
+                },
+                {
+                  "const": "bt-60",
+                  "title": "BT-60 (41.6 mm OD)"
+                },
+                {
+                  "const": "bt-70",
+                  "title": "BT-70 (56.3 mm OD)"
+                },
+                {
+                  "const": "bt-80",
+                  "title": "BT-80 (66.0 mm OD)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom tube"
+                }
+              ],
+              "x-solidcraft-section": "Body tube sleeve"
+            },
+            "tube_od": {
+              "type": "number",
+              "title": "Custom tube outside diameter",
+              "default": 24.79,
+              "minimum": 5,
+              "maximum": 300,
+              "x-solidcraft-visible-when": {
+                "field": "tube",
+                "in": [
+                  "custom"
+                ]
+              },
+              "unit": "mm"
+            },
+            "tube_id": {
+              "type": "number",
+              "title": "Custom tube inside diameter",
+              "default": 24.13,
+              "minimum": 3,
+              "maximum": 299,
+              "x-solidcraft-visible-when": {
+                "field": "tube",
+                "in": [
+                  "custom"
+                ]
+              },
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Sleeve clearance on the diameter",
+              "default": 0.3,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Sleeve wall",
+              "default": 1.6,
+              "minimum": 0.8,
+              "maximum": 6,
+              "unit": "mm"
+            },
+            "sleeve_length": {
+              "type": "number",
+              "title": "Sleeve length",
+              "default": 60,
+              "minimum": 10,
+              "maximum": 400,
+              "unit": "mm"
+            },
+            "fins": {
+              "type": "string",
+              "title": "Fins",
+              "default": "4",
+              "oneOf": [
+                {
+                  "const": "3",
+                  "title": "3 fins"
+                },
+                {
+                  "const": "4",
+                  "title": "4 fins"
+                },
+                {
+                  "const": "6",
+                  "title": "6 fins"
+                }
+              ],
+              "x-solidcraft-section": "Fin geometry"
+            },
+            "root_chord": {
+              "type": "number",
+              "title": "Root chord",
+              "default": 50,
+              "minimum": 5,
+              "maximum": 400,
+              "unit": "mm"
+            },
+            "tip_chord": {
+              "type": "number",
+              "title": "Tip chord",
+              "default": 25,
+              "minimum": 0,
+              "maximum": 400,
+              "unit": "mm"
+            },
+            "span": {
+              "type": "number",
+              "title": "Span",
+              "default": 35,
+              "minimum": 5,
+              "maximum": 300,
+              "unit": "mm"
+            },
+            "sweep": {
+              "type": "number",
+              "title": "Leading-edge sweep",
+              "default": 25,
+              "minimum": 0,
+              "maximum": 400,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Fin thickness",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "root_reinforcement": {
+              "type": "boolean",
+              "title": "Root reinforcement",
+              "default": true
+            },
+            "reinforcement_size": {
+              "type": "number",
+              "title": "Reinforcement size",
+              "default": 2.5,
+              "minimum": 0.5,
+              "maximum": 10,
+              "x-solidcraft-visible-when": {
+                "field": "root_reinforcement",
+                "in": [
+                  true
+                ]
+              },
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Fin Can",
+          "x-solidcraft-icon": "icons/fin-can.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "coupler",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Tube Coupler",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "tube": {
+              "type": "string",
+              "title": "Body tube",
+              "default": "bt-50",
+              "oneOf": [
+                {
+                  "const": "bt-5",
+                  "title": "BT-5 (13.8 mm OD)"
+                },
+                {
+                  "const": "bt-20",
+                  "title": "BT-20 (18.7 mm OD)"
+                },
+                {
+                  "const": "bt-50",
+                  "title": "BT-50 (24.8 mm OD)"
+                },
+                {
+                  "const": "bt-55",
+                  "title": "BT-55 (33.7 mm OD)"
+                },
+                {
+                  "const": "bt-60",
+                  "title": "BT-60 (41.6 mm OD)"
+                },
+                {
+                  "const": "bt-70",
+                  "title": "BT-70 (56.3 mm OD)"
+                },
+                {
+                  "const": "bt-80",
+                  "title": "BT-80 (66.0 mm OD)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom tube"
+                }
+              ],
+              "x-solidcraft-section": "Body tube"
+            },
+            "tube_od": {
+              "type": "number",
+              "title": "Custom tube outside diameter",
+              "default": 24.79,
+              "minimum": 5,
+              "maximum": 300,
+              "x-solidcraft-visible-when": {
+                "field": "tube",
+                "in": [
+                  "custom"
+                ]
+              },
+              "unit": "mm"
+            },
+            "tube_id": {
+              "type": "number",
+              "title": "Custom tube inside diameter",
+              "default": 24.13,
+              "minimum": 3,
+              "maximum": 299,
+              "x-solidcraft-visible-when": {
+                "field": "tube",
+                "in": [
+                  "custom"
+                ]
+              },
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance on the diameter",
+              "default": 0.3,
+              "minimum": 0,
+              "maximum": 2,
+              "x-solidcraft-section": "Dimensions & stop band",
+              "unit": "mm"
+            },
+            "length": {
+              "type": "number",
+              "title": "Length (0 = twice the tube's inside diameter)",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 400,
+              "unit": "mm"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 1.6,
+              "minimum": 0.8,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "stop_band": {
+              "type": "boolean",
+              "title": "Centre stop band",
+              "default": true
+            },
+            "band_width": {
+              "type": "number",
+              "title": "Stop band width",
+              "default": 5,
+              "minimum": 1,
+              "maximum": 50,
+              "x-solidcraft-visible-when": {
+                "field": "stop_band",
+                "in": [
+                  true
+                ]
+              },
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Tube Coupler",
+          "x-solidcraft-icon": "icons/coupler.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 64,
+      "deadline_ms": 10000
+    }
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-rocketry"
+  }
+}

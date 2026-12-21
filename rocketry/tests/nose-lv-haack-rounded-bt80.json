@@ -1,0 +1,25 @@
+{
+  "entry": "nose-cone",
+  "params": {
+    "shape": "lv-haack",
+    "tube": "bt-80",
+    "length": 200,
+    "shoulder_length": 50,
+    "tip_radius": 3,
+    "wall": 2
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "volume_mm3": 76911.04
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 76911.04
+      }
+    },
+    "tolerance": 0.0005
+  }
+}

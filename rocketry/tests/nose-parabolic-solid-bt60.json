@@ -1,0 +1,26 @@
+{
+  "entry": "nose-cone",
+  "params": {
+    "shape": "parabolic",
+    "parabolic_k": 0.75,
+    "tube": "bt-60",
+    "length": 100,
+    "shoulder_length": 30,
+    "hollow": false,
+    "shock_cord": false
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "volume_mm3": 98571.55
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 98571.55
+      }
+    },
+    "tolerance": 0.0005
+  }
+}

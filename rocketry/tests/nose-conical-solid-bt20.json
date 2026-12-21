@@ -1,0 +1,24 @@
+{
+  "entry": "nose-cone",
+  "params": {
+    "shape": "conical",
+    "tube": "bt-20",
+    "length": 55,
+    "shoulder_length": 15,
+    "hollow": false
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "volume_mm3": 8458.9
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 8458.9
+      }
+    },
+    "tolerance": 0.0005
+  }
+}

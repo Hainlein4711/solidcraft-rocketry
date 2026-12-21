@@ -1,0 +1,23 @@
+{
+  "entry": "nose-cone",
+  "params": {
+    "shape": "elliptical",
+    "tube": "bt-55",
+    "length": 50,
+    "shoulder_length": 25
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "volume_mm3": 10856.39
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 10856.39
+      }
+    },
+    "tolerance": 0.0005
+  }
+}

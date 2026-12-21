@@ -1,0 +1,25 @@
+{
+  "entry": "fin-can",
+  "params": {
+    "root_reinforcement": false
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "fins": 4,
+        "sleeve_inner_diameter": 25.0904,
+        "sleeve_outer_diameter": 28.2904,
+        "span_diameter": 98.2904,
+        "fin_area_mm2": 1312.5,
+        "support_free": true
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 23799.63
+      }
+    },
+    "tolerance": 0.002
+  }
+}

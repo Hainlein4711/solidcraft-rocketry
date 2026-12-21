@@ -1,0 +1,10 @@
+{
+  "entry": "fin-can",
+  "params": {
+    "sweep": 40
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "aft of the can"
+  }
+}

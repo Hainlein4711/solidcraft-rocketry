@@ -1,0 +1,11 @@
+{
+  "entry": "coupler",
+  "params": {
+    "length": 20,
+    "band_width": 15
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "stop band"
+  }
+}

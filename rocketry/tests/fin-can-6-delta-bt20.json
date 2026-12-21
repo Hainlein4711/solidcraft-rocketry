@@ -1,0 +1,30 @@
+{
+  "entry": "fin-can",
+  "params": {
+    "tube": "bt-20",
+    "fins": "6",
+    "root_chord": 40,
+    "tip_chord": 0,
+    "span": 25,
+    "sweep": 40,
+    "thickness": 2,
+    "reinforcement_size": 1.5,
+    "sleeve_length": 50
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "support_free": true,
+        "fins": 6,
+        "tip_trailing_edge_height": 0
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 11748.35
+      }
+    },
+    "tolerance": 0.005
+  }
+}

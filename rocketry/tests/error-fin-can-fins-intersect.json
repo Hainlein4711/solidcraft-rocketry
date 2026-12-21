@@ -1,0 +1,13 @@
+{
+  "entry": "fin-can",
+  "params": {
+    "tube": "bt-5",
+    "fins": "6",
+    "thickness": 4,
+    "reinforcement_size": 4
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "intersect each other"
+  }
+}

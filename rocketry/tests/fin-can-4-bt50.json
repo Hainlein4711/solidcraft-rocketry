@@ -1,0 +1,20 @@
+{
+  "entry": "fin-can",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "support_free": true,
+        "fins": 4,
+        "tip_trailing_edge_height": 0
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 25093.11
+      }
+    },
+    "tolerance": 0.005
+  }
+}

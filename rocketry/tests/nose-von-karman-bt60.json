@@ -1,0 +1,23 @@
+{
+  "entry": "nose-cone",
+  "params": {
+    "shape": "von-karman",
+    "tube": "bt-60",
+    "length": 150,
+    "shoulder_length": 35
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "volume_mm3": 26815.89
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 26815.89
+      }
+    },
+    "tolerance": 0.0005
+  }
+}

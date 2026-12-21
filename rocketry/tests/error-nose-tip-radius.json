@@ -1,0 +1,11 @@
+{
+  "entry": "nose-cone",
+  "params": {
+    "tube": "bt-50",
+    "tip_radius": 8
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "less than half the base radius"
+  }
+}

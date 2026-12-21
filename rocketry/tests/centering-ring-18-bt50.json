@@ -1,0 +1,18 @@
+{
+  "entry": "centering-ring",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "volume_mm3": 478.57
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 478.57
+      }
+    },
+    "tolerance": 0.0005
+  }
+}

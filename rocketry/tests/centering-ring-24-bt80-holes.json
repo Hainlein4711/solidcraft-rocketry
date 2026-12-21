@@ -1,0 +1,23 @@
+{
+  "entry": "centering-ring",
+  "params": {
+    "motor": "24",
+    "tube": "bt-80",
+    "holes": 6,
+    "count": 2
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "volume_mm3": 6026.7
+      }
+    },
+    "model": {
+      "body_count": 2,
+      "total": {
+        "volume_mm3": 12053.4
+      }
+    },
+    "tolerance": 0.0005
+  }
+}

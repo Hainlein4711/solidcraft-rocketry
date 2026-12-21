@@ -1,0 +1,24 @@
+{
+  "entry": "nose-cone",
+  "params": {
+    "shape": "power",
+    "power_n": 0.5,
+    "tube": "bt-50",
+    "length": 70,
+    "tip_radius": 0
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "volume_mm3": 7852.49
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 7852.49
+      }
+    },
+    "tolerance": 0.0005
+  }
+}

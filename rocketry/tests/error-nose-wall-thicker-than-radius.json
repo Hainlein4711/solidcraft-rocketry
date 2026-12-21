@@ -1,0 +1,11 @@
+{
+  "entry": "nose-cone",
+  "params": {
+    "tube": "bt-20",
+    "wall": 9
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "is too thick"
+  }
+}

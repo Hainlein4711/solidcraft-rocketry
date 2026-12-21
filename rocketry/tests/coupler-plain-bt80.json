@@ -1,0 +1,23 @@
+{
+  "entry": "coupler",
+  "params": {
+    "tube": "bt-80",
+    "stop_band": false,
+    "length": 100,
+    "wall": 2
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "volume_mm3": 39378.73
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 39378.73
+      }
+    },
+    "tolerance": 0.0005
+  }
+}
