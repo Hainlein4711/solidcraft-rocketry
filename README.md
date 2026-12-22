@@ -77,6 +77,10 @@ Centering rings are printed flat. Lightening holes sit between the inner and out
 
 Model rocketry has its own rules: follow your national model rocketry safety code and use certified motors only. Printed plastic parts are not rated for a motor's heat: keep them away from the motor's exhaust and ejection charge (use a motor tube and recovery wadding as your kit asks), and check every part before flight.
 
+## In SolidCraft
+
+![Model Rocketry in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | Von Kármán nose cone (`nose-cone`) | Ogive nose cone (`nose-cone`) |
