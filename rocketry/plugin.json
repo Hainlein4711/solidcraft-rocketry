@@ -1,7 +1,7 @@
 {
   "id": "rocketry",
   "name": "Model Rocketry",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "min_host_version": "0.68.0",
   "description": "Printable model rocket parts for standard body tubes: nose cones from the classic shape formulas (ogive, Von Kármán, LV-Haack …), centering rings, fin cans and tube couplers.",
   "capabilities": [

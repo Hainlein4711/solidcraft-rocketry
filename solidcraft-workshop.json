@@ -3,7 +3,7 @@
   "id": "rocketry",
   "name": "Model Rocketry",
   "kind": "plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Printable model rocket parts for BT body tubes: Von Kármán, ogive and other nose cones, centering rings, fin cans and couplers.",
@@ -18,13 +18,13 @@
     "fin-can",
     "centering-ring",
     "coupler",
-    "3d-printing",
-    "hobby"
+    "body-tube",
+    "3d-printing"
   ],
   "permissions": [],
   "files": [
     {
-      "asset": "rocketry-0.1.1.zip",
+      "asset": "rocketry-0.1.2.zip",
       "role": "package"
     },
     {
@@ -50,6 +50,7 @@
     {
       "path": "images/coupler.png",
       "role": "image"
-    }
+    },
+    { "path": "images/in-app.png", "role": "image" }
   ]
 }
