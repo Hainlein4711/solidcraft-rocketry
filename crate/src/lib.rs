@@ -4,6 +4,7 @@ mod centering_ring;
 mod common;
 mod coupler;
 mod fin_can;
+mod names;
 mod nose_cone;
 mod presets;
 mod profile;
@@ -21,12 +22,14 @@ mod component {
     use crate::common::{self, PlanError, Step};
     use crate::coupler;
     use crate::fin_can;
+    use crate::names;
     use crate::nose_cone;
 
     struct Plugin;
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
+            names::start();
             let params: Value =
                 serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
             let result = match entry.as_str() {
@@ -54,7 +57,7 @@ mod component {
             {
                 call["targets"] = json!([target]);
             }
-            let reply = commands::run(step.command, &call.to_string())?;
+            let reply = names::run(step.command, &call.to_string())?;
             if step.command == common::SKETCH_CREATE {
                 let id = common::sketch_id(&parse(&reply)?)
                     .ok_or_else(|| invalid("reply", "sketch.create gave no sketch id"))?;

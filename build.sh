@@ -8,6 +8,7 @@ CLI="${SOLIDCRAFT_CLI:-solidcraft-cli}"
 wasm-tools component new crate/target/wasm32-unknown-unknown/release/rocketry.wasm -o rocketry/rocketry.wasm
 "$CLI" plugin check rocketry
 "$CLI" plugin test rocketry --require-cases
+SOLIDCRAFT_CLI="$CLI" node scripts/check-reuse.mjs rocketry
 rm -f rocketry.zip
 (cd rocketry && zip -rq ../rocketry.zip plugin.json rocketry.wasm icons choices)
 echo "done: rocketry.zip"
