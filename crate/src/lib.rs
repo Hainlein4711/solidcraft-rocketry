@@ -4,6 +4,7 @@ mod centering_ring;
 mod common;
 mod coupler;
 mod fin_can;
+mod host;
 mod names;
 mod nose_cone;
 mod presets;
@@ -13,7 +14,6 @@ mod profile;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::commands;
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
@@ -22,28 +22,32 @@ mod component {
     use crate::common::{self, PlanError, Step};
     use crate::coupler;
     use crate::fin_can;
-    use crate::names;
+    use crate::host::commands;
     use crate::nose_cone;
 
     struct Plugin;
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            names::start();
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            let result = match entry.as_str() {
-                "nose-cone" => run_nose_cone(&params),
-                "centering-ring" => run_centering_ring(&params),
-                "fin-can" => run_fin_can(&params),
-                "coupler" => run_coupler(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            };
-            if result.is_ok() {
-                let _ = commands::run("view.fit", "{}");
-            }
-            result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
         }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        let result = match entry {
+            "nose-cone" => run_nose_cone(&params),
+            "centering-ring" => run_centering_ring(&params),
+            "fin-can" => run_fin_can(&params),
+            "coupler" => run_coupler(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
+        };
+        if result.is_ok() {
+            let _ = commands::run("view.fit", "{}");
+        }
+        result
     }
 
     fn run_steps(steps: &[Step], fallbacks: &[&str]) -> Result<Vec<String>, PluginError> {
@@ -57,7 +61,7 @@ mod component {
             {
                 call["targets"] = json!([target]);
             }
-            let reply = names::run(step.command, &call.to_string())?;
+            let reply = commands::run(step.command, &call.to_string())?;
             if step.command == common::SKETCH_CREATE {
                 let id = common::sketch_id(&parse(&reply)?)
                     .ok_or_else(|| invalid("reply", "sketch.create gave no sketch id"))?;
