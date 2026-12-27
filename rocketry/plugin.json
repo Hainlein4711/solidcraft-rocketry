@@ -1,7 +1,7 @@
 {
   "id": "rocketry",
   "name": "Model Rocketry",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "min_host_version": "0.68.0",
   "description": "Printable model rocket parts for standard body tubes: nose cones from the classic shape formulas (ogive, Von Kármán, LV-Haack …), centering rings, fin cans and tube couplers.",
   "capabilities": [
@@ -48,6 +48,7 @@
             "shape": {
               "type": "string",
               "title": "Shape",
+              "description": "Shape of the nose from tip to base. An ogive is the common choice for slow model rockets.",
               "default": "ogive",
               "oneOf": [
                 {
@@ -92,6 +93,7 @@
             "parabolic_k": {
               "type": "number",
               "title": "Parabolic factor K' (0 = cone, 1 = full parabola)",
+              "description": "Sets how round the parabolic nose is. 0 gives a straight cone, 1 a full parabola.",
               "default": 0.75,
               "minimum": 0,
               "maximum": 1,
@@ -105,6 +107,7 @@
             "power_n": {
               "type": "number",
               "title": "Power n (1 = cone, 0.5 = parabola)",
+              "description": "Sets how blunt the nose is. 1 gives a straight cone, smaller values a rounder tip.",
               "default": 0.5,
               "minimum": 0.3,
               "maximum": 1,
@@ -118,6 +121,7 @@
             "tube": {
               "type": "string",
               "title": "Body tube",
+              "description": "Size of the body tube. The listed diameters are nominal, so measure your tube or choose Custom tube.",
               "default": "bt-50",
               "oneOf": [
                 {
@@ -159,6 +163,7 @@
             "tube_od": {
               "type": "number",
               "title": "Custom tube outside diameter",
+              "description": "Measured outside diameter of your body tube.",
               "default": 24.79,
               "minimum": 5,
               "maximum": 300,
@@ -173,6 +178,7 @@
             "tube_id": {
               "type": "number",
               "title": "Custom tube inside diameter",
+              "description": "Measured inside diameter of your body tube. It must be smaller than the outside diameter.",
               "default": 24.13,
               "minimum": 3,
               "maximum": 299,
@@ -187,6 +193,7 @@
             "length": {
               "type": "number",
               "title": "Nose length",
+              "description": "Length of the nose without the shoulder. At least half the outside diameter of the tube.",
               "default": 75,
               "minimum": 10,
               "maximum": 600,
@@ -195,6 +202,7 @@
             "shoulder_length": {
               "type": "number",
               "title": "Shoulder length",
+              "description": "Length of the part that goes into the body tube. At most twice the inside diameter of the tube.",
               "default": 20,
               "minimum": 5,
               "maximum": 300,
@@ -203,6 +211,7 @@
             "clearance": {
               "type": "number",
               "title": "Shoulder clearance on the diameter",
+              "description": "Total play between the shoulder and the tube. Raise it if the shoulder is too tight.",
               "default": 0.3,
               "minimum": 0,
               "maximum": 2,
@@ -211,12 +220,14 @@
             "hollow": {
               "type": "boolean",
               "title": "Hollow",
+              "description": "Makes the nose hollow, which saves weight and plastic. Off makes it solid.",
               "default": true,
               "x-solidcraft-section": "Shell & details"
             },
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the wall of a hollow nose and its shoulder.",
               "default": 1.6,
               "minimum": 0.8,
               "maximum": 10,
@@ -225,11 +236,13 @@
             "shock_cord": {
               "type": "boolean",
               "title": "Shock-cord bar in the shoulder",
+              "description": "Adds a bar at the bottom of the shoulder to tie the shock cord to.",
               "default": true
             },
             "tip_radius": {
               "type": "number",
               "title": "Tip rounding radius (0 = sharp)",
+              "description": "Rounds the tip, which makes it safer and easier to print. 0 leaves it sharp.",
               "default": 0,
               "minimum": 0,
               "maximum": 50,
@@ -252,6 +265,7 @@
             "motor": {
               "type": "string",
               "title": "Motor tube",
+              "description": "Size of the motor tube the ring goes around.",
               "default": "18",
               "oneOf": [
                 {
@@ -281,6 +295,7 @@
             "motor_tube_od": {
               "type": "number",
               "title": "Custom motor tube outside diameter",
+              "description": "Measured outside diameter of your motor tube.",
               "default": 18.69,
               "minimum": 5,
               "maximum": 200,
@@ -295,6 +310,7 @@
             "tube": {
               "type": "string",
               "title": "Body tube",
+              "description": "Size of the body tube. The listed diameters are nominal, so measure your tube or choose Custom tube.",
               "default": "bt-50",
               "oneOf": [
                 {
@@ -335,6 +351,7 @@
             "tube_od": {
               "type": "number",
               "title": "Custom tube outside diameter",
+              "description": "Measured outside diameter of your body tube.",
               "default": 24.79,
               "minimum": 5,
               "maximum": 300,
@@ -349,6 +366,7 @@
             "tube_id": {
               "type": "number",
               "title": "Custom tube inside diameter",
+              "description": "Measured inside diameter of your body tube. It must be smaller than the outside diameter.",
               "default": 24.13,
               "minimum": 3,
               "maximum": 299,
@@ -363,6 +381,7 @@
             "inner_clearance": {
               "type": "number",
               "title": "Clearance on the motor tube",
+              "description": "Total play between the ring and the motor tube. Raise it if the ring is too tight.",
               "default": 0.3,
               "minimum": 0,
               "maximum": 2,
@@ -372,6 +391,7 @@
             "outer_clearance": {
               "type": "number",
               "title": "Clearance in the body tube",
+              "description": "Total play between the ring and the body tube. Raise it if the ring is too tight.",
               "default": 0.3,
               "minimum": 0,
               "maximum": 2,
@@ -380,6 +400,7 @@
             "thickness": {
               "type": "number",
               "title": "Ring thickness",
+              "description": "Height of the ring along the rocket.",
               "default": 3,
               "minimum": 1,
               "maximum": 20,
@@ -388,6 +409,7 @@
             "holes": {
               "type": "integer",
               "title": "Lightening holes",
+              "description": "Number of holes in the ring that save weight. 0 leaves it closed; narrow rings have no room for holes.",
               "default": 0,
               "minimum": 0,
               "maximum": 12,
@@ -396,11 +418,13 @@
             "engine_hook": {
               "type": "boolean",
               "title": "Engine hook notch",
+              "description": "Adds a notch on the inside for the metal hook that holds the motor.",
               "default": true
             },
             "notch_width": {
               "type": "number",
               "title": "Notch width",
+              "description": "Width of the notch. Choose a little more than the hook.",
               "default": 3,
               "minimum": 1,
               "maximum": 10,
@@ -415,6 +439,7 @@
             "notch_depth": {
               "type": "number",
               "title": "Notch depth",
+              "description": "How deep the notch goes into the ring. At least 1 mm of the ring must remain.",
               "default": 1,
               "minimum": 0.3,
               "maximum": 5,
@@ -429,6 +454,7 @@
             "count": {
               "type": "integer",
               "title": "Number of rings",
+              "description": "Number of equal rings to create.",
               "default": 1,
               "minimum": 1,
               "maximum": 4
@@ -450,6 +476,7 @@
             "tube": {
               "type": "string",
               "title": "Body tube",
+              "description": "Size of the body tube. The listed diameters are nominal, so measure your tube or choose Custom tube.",
               "default": "bt-50",
               "oneOf": [
                 {
@@ -491,6 +518,7 @@
             "tube_od": {
               "type": "number",
               "title": "Custom tube outside diameter",
+              "description": "Measured outside diameter of your body tube.",
               "default": 24.79,
               "minimum": 5,
               "maximum": 300,
@@ -505,6 +533,7 @@
             "tube_id": {
               "type": "number",
               "title": "Custom tube inside diameter",
+              "description": "Measured inside diameter of your body tube. It must be smaller than the outside diameter.",
               "default": 24.13,
               "minimum": 3,
               "maximum": 299,
@@ -519,6 +548,7 @@
             "clearance": {
               "type": "number",
               "title": "Sleeve clearance on the diameter",
+              "description": "Total play between the sleeve and the body tube. Raise it if the sleeve is too tight.",
               "default": 0.3,
               "minimum": 0,
               "maximum": 2,
@@ -527,6 +557,7 @@
             "wall": {
               "type": "number",
               "title": "Sleeve wall",
+              "description": "Thickness of the sleeve the fins stand on.",
               "default": 1.6,
               "minimum": 0.8,
               "maximum": 6,
@@ -535,6 +566,7 @@
             "sleeve_length": {
               "type": "number",
               "title": "Sleeve length",
+              "description": "Length of the sleeve that slides over the body tube.",
               "default": 60,
               "minimum": 10,
               "maximum": 400,
@@ -543,6 +575,7 @@
             "fins": {
               "type": "string",
               "title": "Fins",
+              "description": "Number of fins, spread evenly around the tube.",
               "default": "4",
               "oneOf": [
                 {
@@ -564,6 +597,7 @@
             "root_chord": {
               "type": "number",
               "title": "Root chord",
+              "description": "Length of a fin where it meets the sleeve. Not more than the sleeve length.",
               "default": 50,
               "minimum": 5,
               "maximum": 400,
@@ -572,6 +606,7 @@
             "tip_chord": {
               "type": "number",
               "title": "Tip chord",
+              "description": "Length of a fin at its outer edge. 0 makes the fin a triangle.",
               "default": 25,
               "minimum": 0,
               "maximum": 400,
@@ -580,6 +615,7 @@
             "span": {
               "type": "number",
               "title": "Span",
+              "description": "How far each fin stands out from the sleeve.",
               "default": 35,
               "minimum": 5,
               "maximum": 300,
@@ -588,6 +624,7 @@
             "sweep": {
               "type": "number",
               "title": "Leading-edge sweep",
+              "description": "How far the front corner of the outer edge lies behind the front of the fin. Sweep plus tip chord must not exceed the root chord.",
               "default": 25,
               "minimum": 0,
               "maximum": 400,
@@ -596,6 +633,7 @@
             "thickness": {
               "type": "number",
               "title": "Fin thickness",
+              "description": "Thickness of each fin.",
               "default": 3,
               "minimum": 1,
               "maximum": 10,
@@ -604,11 +642,13 @@
             "root_reinforcement": {
               "type": "boolean",
               "title": "Root reinforcement",
+              "description": "Makes the joint between fin and sleeve wider, so that the fins do not break off.",
               "default": true
             },
             "reinforcement_size": {
               "type": "number",
               "title": "Reinforcement size",
+              "description": "Width added on each side of the fin at the sleeve.",
               "default": 2.5,
               "minimum": 0.5,
               "maximum": 10,
@@ -637,6 +677,7 @@
             "tube": {
               "type": "string",
               "title": "Body tube",
+              "description": "Size of the body tube. The listed diameters are nominal, so measure your tube or choose Custom tube.",
               "default": "bt-50",
               "oneOf": [
                 {
@@ -678,6 +719,7 @@
             "tube_od": {
               "type": "number",
               "title": "Custom tube outside diameter",
+              "description": "Measured outside diameter of your body tube.",
               "default": 24.79,
               "minimum": 5,
               "maximum": 300,
@@ -692,6 +734,7 @@
             "tube_id": {
               "type": "number",
               "title": "Custom tube inside diameter",
+              "description": "Measured inside diameter of your body tube. It must be smaller than the outside diameter.",
               "default": 24.13,
               "minimum": 3,
               "maximum": 299,
@@ -706,6 +749,7 @@
             "clearance": {
               "type": "number",
               "title": "Clearance on the diameter",
+              "description": "Total play between the coupler and the body tube. Raise it if the coupler is too tight.",
               "default": 0.3,
               "minimum": 0,
               "maximum": 2,
@@ -715,6 +759,7 @@
             "length": {
               "type": "number",
               "title": "Length (0 = twice the tube's inside diameter)",
+              "description": "Overall length of the coupler. 0 uses twice the inside diameter of the tube, otherwise at least 10 mm.",
               "default": 0,
               "minimum": 0,
               "maximum": 400,
@@ -723,6 +768,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the coupler wall.",
               "default": 1.6,
               "minimum": 0.8,
               "maximum": 10,
@@ -731,11 +777,13 @@
             "stop_band": {
               "type": "boolean",
               "title": "Centre stop band",
+              "description": "Adds a ring in the middle, so that both tubes go on equally far.",
               "default": true
             },
             "band_width": {
               "type": "number",
               "title": "Stop band width",
+              "description": "Width of the ring in the middle. At least 5 mm of the coupler must remain on each side.",
               "default": 5,
               "minimum": 1,
               "maximum": 50,
